@@ -4,131 +4,273 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cerrajería Móvil Chiriquí - Especialistas Automotrices</title>
-    <!-- Importamos iconos profesionales gratuitos de FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
-        /* Diseño Profesional y Moderno */
         :root {
-            --primary: #f59e0b; /* Dorado / Naranja */
+            --primary: #f59e0b;
             --primary-hover: #d97706;
-            --dark: #111827; /* Gris muy oscuro casi negro */
+            --dark: #111827;
             --darker: #030712;
-            --light: #f9fafb; /* Fondo claro */
+            --light: #f3f4f6;
             --gray: #4b5563;
+            --wa-green: #25d366;
+            --telegram-blue: #0088cc;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
         
-        /* Header y Logo */
-        header { background-color: var(--dark); color: white; padding: 1.5rem 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; border-bottom: 4px solid var(--primary); }
-        .logo-container { position: relative; margin-bottom: 1rem; }
-        /* Logo redondo y llamativo */
-        #siteLogo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); display: none; background-color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-        .site-title { font-size: 2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: white; }
-        .site-subtitle { color: var(--primary); font-size: 1.1rem; font-weight: 500; }
+        /* Main Header & Hero Integrado */
+        .main-hero-section {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.95) 0%, rgba(3, 7, 18, 0.98) 100%), url('https://images.unsplash.com/photo-1563720225642-1e78eb512c1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            padding: 2.5rem 1.5rem 4rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 5px solid var(--primary);
+            position: relative;
+        }
         
-        /* Barra de Redes Sociales */
-        .social-bar { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1rem; }
-        .social-icon { font-size: 1.8rem; color: white; text-decoration: none; transition: transform 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 50%; }
-        .social-icon:hover { color: var(--primary); transform: translateY(-3px); background: rgba(255,255,255,0.2); }
-        
-        /* Hero Section (Enfoque Automotriz) */
-        .hero { text-align: center; padding: 5rem 1rem; background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.95)), url('https://images.unsplash.com/photo-1563720225642-1e78eb512c1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; color: white; }
-        .hero h1 { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .hero p { font-size: 1.3rem; max-width: 700px; margin: 0 auto; color: #e5e7eb; }
-        
-        /* Gallery */
-        .gallery-container { padding: 4rem 1rem; max-width: 1200px; margin: 0 auto; }
-        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--dark); text-transform: uppercase; }
-        .section-title span { color: var(--primary); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
-        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
-        .card img { width: 100%; height: 280px; object-fit: cover; border-bottom: 3px solid var(--primary); }
-        .card .desc { padding: 1.5rem; color: var(--gray); font-size: 1.1rem; }
-        
-        /* Footer */
-        footer { background-color: var(--darker); color: white; text-align: center; padding: 2rem; border-top: 1px solid #333; }
-        .hidden-trigger { cursor: default; user-select: none; opacity: 0.5; font-size: 0.9rem; margin-top: 1rem; display: inline-block; }
+        /* Barra Superior: Logo + Redes a los laterales */
+        .top-bar {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap; 
+        }
 
-        /* Modal & Botones Generales */
+        .logo-container { margin: 0; }
+        #siteLogo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); display: none; background-color: white; box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
+        
+        /* Botones de Contacto Horizontales */
+        .contact-info-section { 
+            display: flex; 
+            flex-direction: row; 
+            flex-wrap: wrap;
+            gap: 1rem; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .contact-pill { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.6rem 1.2rem; border-radius: 50px; display: flex; align-items: center; gap: 0.6rem; color: white; text-decoration: none; font-size: 1rem; transition: all 0.3s ease; width: auto; justify-content: center; }
+        .contact-pill:hover { background: rgba(255, 255, 255, 0.2); border-color: var(--primary); transform: translateY(-2px); }
+        .contact-pill i { font-size: 1.2rem; color: var(--primary); }
+        .contact-pill .label { font-weight: 600; color: #d1d5db; }
+        .contact-pill .number { font-weight: bold; color: white; letter-spacing: 0.5px; }
+
+        /* Área de Emergencia Central */
+        .emergency-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+        }
+
+        .emergency-card h2 { color: white; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        
+        .btn-gps-emergency {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            font-size: 1.3rem;
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            width: 100%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: pulse-red 2s infinite;
+            margin-bottom: 2rem;
+        }
+        .btn-gps-emergency:hover { background-color: var(--danger-hover); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(239, 68, 68, 0.7); }
+        .btn-gps-emergency:active { transform: translateY(1px); }
+        @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+
+        /* Textos Principales movidos debajo del botón */
+        .hero-title { font-size: 2.2rem; color: var(--primary); font-weight: 800; margin-bottom: 0.8rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); line-height: 1.2; }
+        .hero-desc { font-size: 1.1rem; color: #e5e7eb; margin: 0 auto 1.5rem auto; line-height: 1.6; }
+
+        .emergency-disclaimer {
+            font-size: 0.9rem;
+            color: #d1d5db;
+            margin-top: 1rem;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+        
+        /* Botón Flotante WhatsApp */
+        .floating-wa { position: fixed; bottom: 25px; right: 25px; background-color: var(--wa-green); color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 999; text-decoration: none; transition: transform 0.3s; animation: pulse-green 2s infinite; }
+        .floating-wa:hover { transform: scale(1.1); color: white; }
+        @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        /* Resto del CSS se mantiene igual... */
+        .contact-form-section { max-width: 700px; margin: 3rem auto; background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 4px solid var(--primary); }
+        .contact-form-section h2 { text-align: center; color: var(--dark); margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .contact-form-section p { text-align: center; color: var(--gray); margin-bottom: 1.5rem; font-size: 1rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; color: var(--dark); font-size: 0.95rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 0.9rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; background: #f9fafb; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); outline: none; background: white; }
+        
+        .gallery-container { padding: 3rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 2rem; color: var(--dark); text-transform: uppercase; font-weight: 800; }
+        .section-title span { color: var(--primary); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.8rem; }
+        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.15); }
+        .card img { width: 100%; height: 250px; object-fit: cover; border-bottom: 4px solid var(--primary); }
+        .card .desc { padding: 1.2rem; color: var(--gray); font-size: 1rem; font-weight: 500; }
+        
+        footer { background-color: var(--darker); color: white; text-align: center; padding: 2rem 1rem; border-top: 1px solid #333; }
+        .hidden-trigger { cursor: default; user-select: none; opacity: 0.5; font-size: 0.9rem; margin-top: 0.8rem; display: inline-block; }
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(5px); }
-        .modal-content { background: white; padding: 2.5rem; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .modal-content input { width: 100%; padding: 1rem; margin: 1rem 0; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; }
+        .modal-content { background: white; padding: 2.5rem; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; }
+        .modal-content input { width: 100%; padding: 0.9rem; margin: 1rem 0; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; }
         
         button { background-color: var(--primary); color: white; border: none; padding: 1rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1.1rem; transition: background 0.3s; }
         button:hover { background-color: var(--primary-hover); }
         
-        /* Panel de Administración */
-        .admin-panel { display: none; max-width: 900px; margin: 3rem auto; background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .admin-panel { display: none; max-width: 900px; margin: 2rem auto; background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
         .admin-panel h2 { margin-bottom: 2rem; color: var(--dark); font-size: 2rem; text-align: center; border-bottom: 3px solid var(--primary); padding-bottom: 1rem; }
-        .admin-section { margin-bottom: 2.5rem; padding: 1.5rem; background: var(--light); border-radius: 10px; border: 1px solid #e5e7eb; }
-        .admin-section h3 { margin-bottom: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
-        .admin-section label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: var(--dark); }
-        .admin-section input[type="file"], .admin-section textarea, .admin-section input[type="password"], .admin-section input[type="text"] { width: 100%; margin-bottom: 1.2rem; padding: 0.8rem; border: 1px solid #d1d5db; border-radius: 6px; }
-        .admin-section textarea { resize: vertical; min-height: 120px; }
+        .admin-section { margin-bottom: 2.5rem; padding: 1.5rem; background: var(--light); border-radius: 12px; border: 1px solid #e5e7eb; }
+        .admin-section h3 { margin-bottom: 1.2rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem; }
+        .admin-section label { display: block; font-weight: bold; margin-bottom: 0.4rem; color: var(--dark); font-size: 0.95rem; }
+        .admin-section input[type="file"], .admin-section textarea, .admin-section input[type="password"], .admin-section input[type="text"], .admin-section input[type="number"] { width: 100%; margin-bottom: 1rem; padding: 0.8rem; border: 1px solid #d1d5db; border-radius: 8px; }
         
-        /* Redes Switch */
-        .social-input-group { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; background: white; padding: 0.8rem; border-radius: 6px; border: 1px solid #e5e7eb; }
-        .social-input-group input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary); }
-        .social-input-group label { margin: 0; min-width: 120px; display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
+        .social-input-group { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; background: white; padding: 0.8rem; border-radius: 8px; border: 1px solid #e5e7eb; }
+        .social-input-group input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary); }
+        .social-input-group label { margin: 0; min-width: 130px; display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
         .social-input-group input[type="text"] { margin: 0; flex-grow: 1; }
 
-        /* Tabla Gestor de Trabajos */
         .table-responsive { overflow-x: auto; }
-        .admin-table { width: 100%; border-collapse: collapse; background: white; }
+        .admin-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
         .admin-table th, .admin-table td { border: 1px solid #e5e7eb; padding: 1rem; text-align: left; vertical-align: middle; }
-        .admin-table th { background: var(--dark); color: white; }
-        .admin-table img { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; }
-        .btn-delete { background-color: #dc2626; padding: 0.5rem; font-size: 0.9rem; width: auto; margin-top: 0; display: flex; align-items: center; gap: 0.5rem; justify-content: center; }
-        .btn-delete:hover { background-color: #b91c1c; }
+        .admin-table th { background: var(--dark); color: white; font-size: 0.95rem; }
+        .admin-table img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+        .btn-delete { background-color: var(--danger); padding: 0.5rem 0.8rem; font-size: 0.9rem; width: auto; display: flex; align-items: center; gap: 0.4rem; justify-content: center; }
+        
+        #reciboPreview { font-family: 'Courier New', Courier, monospace; background: #fff; padding: 1.5rem; border: 1px dashed #9ca3af; margin-bottom: 1.5rem; white-space: pre-wrap; font-size: 0.95rem; border-radius: 8px; }
+        
+        #loader { display: none; color: var(--primary); font-weight: bold; text-align: center; margin-top: 1rem; font-size: 1rem; }
 
-        #loader { display: none; color: var(--primary); font-weight: bold; text-align: center; margin-top: 1rem; font-size: 1.1rem; }
+        /* Ajustes Responsivos Móviles */
+        @media (max-width: 600px) {
+            .hero-title { font-size: 1.8rem; }
+            .hero-desc { font-size: 1rem; }
+            .btn-gps-emergency { font-size: 1.1rem; padding: 1.2rem; }
+            .emergency-card { padding: 1.5rem 1rem; }
+            
+            .top-bar { flex-direction: column; gap: 1rem; }
+            .contact-info-section { flex-direction: row; width: 100%; justify-content: center; }
+            .contact-pill { font-size: 0.9rem; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Header con Logo y Redes Sociales -->
-    <header>
-        <div class="logo-container">
-            <img id="siteLogo" src="" alt="Logo Cerrajería">
-        </div>
-        <div class="site-title">Cerrajería Móvil Chiriquí</div>
-        <div class="site-subtitle">Especialistas en Seguridad Automotriz y Residencial</div>
+    <!-- Header y Hero Integrado -->
+    <header class="main-hero-section">
         
-        <!-- Aquí se inyectan las redes sociales si están activas -->
-        <div class="social-bar" id="publicSocialBar"></div>
+        <!-- BARRA SUPERIOR: Logo y Redes a los laterales -->
+        <div class="top-bar">
+            <div class="logo-container">
+                <img id="siteLogo" src="" alt="Logo Cerrajería">
+            </div>
+            <!-- Botones de Redes inyectados desde JS a los lados (gracias a flex-row) -->
+            <div class="contact-info-section" id="publicSocialBar"></div>
+        </div>
+        
+        <!-- TARJETA DE EMERGENCIA -->
+        <div class="emergency-card">
+            <h2>¿Problemas con las llaves?</h2>
+            
+            <button onclick="solicitarRescateGPS()" class="btn-gps-emergency" id="btnRescate">
+                <i class="fas fa-map-marker-alt"></i> ¡Me quedé fuera! Enviar mi ubicación
+            </button>
+            
+            <!-- TEXTOS PRINCIPALES MOVIDOS ABAJO DEL BOTÓN -->
+            <h1 class="hero-title">Expertos en Apertura de Autos</h1>
+            <p class="hero-desc">Soluciones rápidas, precisas y sin daños para tu vehículo en toda la provincia de Chiriquí. ¡Llegamos donde estés!</p>
+
+            <div class="emergency-disclaimer">
+                <i class="fas fa-info-circle"></i> Al tocar el botón superior, se abrirá WhatsApp con tu ubicación GPS exacta para recibir asistencia.
+            </div>
+        </div>
+
     </header>
 
-    <!-- Hero Section -->
-    <div class="hero">
-        <h1>Expertos en Apertura de Autos</h1>
-        <p>Soluciones rápidas, precisas y sin daños para tu vehículo. Equipamiento avanzado y atención profesional en toda la provincia de Chiriquí. ¡Llegamos donde estés!</p>
-    </div>
+    <a href="#" id="btnFloatingWa" class="floating-wa" target="_blank" style="display:none;" title="Chatear por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
     <main>
-        <!-- PANEL DE ADMINISTRACIÓN (Oculto) -->
+        <!-- Formulario de Cotización -->
+        <div class="contact-form-section" id="seccionCotizacion">
+            <h2>¿No es una emergencia? Cotiza tu Apertura</h2>
+            <p>Déjanos los datos de tu vehículo y te responderemos de inmediato para programar la asistencia.</p>
+            <div class="form-group">
+                <label>Tu Nombre y Teléfono / WhatsApp:</label>
+                <input type="text" id="cliContacto" placeholder="Ej: Carlos - 6000-0000">
+            </div>
+            <div class="form-group">
+                <label>Marca, Modelo y Año del Auto:</label>
+                <input type="text" id="cliAuto" placeholder="Ej: Nissan Versa 2018">
+            </div>
+            <div class="form-group">
+                <label>¿Dónde se encuentra el vehículo? / Detalle:</label>
+                <textarea id="cliDetalle" rows="3" placeholder="Ej: Está estacionado en el Mall de David, las llaves quedaron en el asiento..."></textarea>
+            </div>
+            <button onclick="enviarAlertaTelegram()"><i class="fas fa-paper-plane"></i> Enviar Consulta al Cerrajero</button>
+        </div>
+
+        <div class="gallery-container">
+            <h2 class="section-title">Últimos <span>Trabajos</span></h2>
+            <div id="galleryGrid" class="grid"></div>
+        </div>
+
+        <!-- Panel Admin -->
         <div id="adminPanel" class="admin-panel">
             <h2><i class="fas fa-cogs"></i> Panel de Administración</h2>
-            <button onclick="cerrarAdmin()" style="margin-bottom: 2rem; background-color: #4b5563;">Cerrar Panel Seguro</button>
+            <button onclick="cerrarAdmin()" style="margin-bottom: 2rem; background-color: var(--gray);"><i class="fas fa-times"></i> Cerrar Panel Seguro</button>
             
-            <!-- 1. Subir Trabajo -->
+            <!-- Configuración de Módulos -->
             <div class="admin-section">
-                <h3><i class="fas fa-camera"></i> 1. Cargar Nuevo Trabajo</h3>
-                <label>Selecciona la foto del vehículo o trabajo:</label>
-                <input type="file" id="workImage" accept="image/*">
-                <label>Descripción detallada y profesional:</label>
-                <textarea id="workDesc" placeholder="Ej: Apertura exitosa sin daños de Hyundai Grand i10. Cliente atendido en David..."></textarea>
-                <button onclick="subirTrabajo()"><i class="fas fa-upload"></i> Subir Trabajo a la Web</button>
-                <div id="loader"><i class="fas fa-spinner fa-spin"></i> Subiendo archivo... no cierres la página.</div>
+                <h3><i class="fas fa-eye"></i> 1. Módulos de la Página</h3>
+                <p style="font-size:0.9rem; color:#666; margin-bottom:1rem;">Activa o desactiva secciones visibles para los clientes.</p>
+                <div class="social-input-group" style="background: #eef2ff; border-color: #c7d2fe;">
+                    <input type="checkbox" id="chkShowFormulario">
+                    <label style="font-weight: bold; color: var(--dark);"><i class="fas fa-list-alt"></i> Mostrar sección "Cotiza tu Apertura"</label>
+                </div>
+                <button onclick="guardarModulos()" style="background-color: #4f46e5; margin-top: 1rem;"><i class="fas fa-save"></i> Guardar Módulos</button>
             </div>
 
-            <!-- 2. Gestionar Redes Sociales y Contacto -->
+            <!-- Configuración de Redes Sociales -->
             <div class="admin-section">
-                <h3><i class="fas fa-share-alt"></i> 2. Botones de Contacto y Redes</h3>
-                <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">Marca la casilla izquierda para que el botón aparezca en tu página.</p>
-                
+                <h3><i class="fas fa-share-alt"></i> 2. Botones de Contacto y WhatsApp</h3>
                 <div class="social-input-group">
                     <input type="checkbox" id="chkPhone">
                     <label><i class="fas fa-phone"></i> Teléfono</label>
@@ -142,98 +284,115 @@
                 <div class="social-input-group">
                     <input type="checkbox" id="chkIg">
                     <label><i class="fab fa-instagram"></i> Instagram</label>
-                    <input type="text" id="valIg" placeholder="Pega el enlace completo de tu perfil">
+                    <input type="text" id="valIg" placeholder="Enlace a tu perfil">
                 </div>
                 <div class="social-input-group">
                     <input type="checkbox" id="chkFb">
                     <label><i class="fab fa-facebook"></i> Facebook</label>
-                    <input type="text" id="valFb" placeholder="Pega el enlace completo de tu página">
+                    <input type="text" id="valFb" placeholder="Enlace a tu página">
                 </div>
                 <div class="social-input-group">
                     <input type="checkbox" id="chkYt">
                     <label><i class="fab fa-youtube"></i> YouTube</label>
-                    <input type="text" id="valYt" placeholder="Pega el enlace completo de tu canal">
+                    <input type="text" id="valYt" placeholder="Enlace a tu canal">
                 </div>
                 <button onclick="guardarRedes()"><i class="fas fa-save"></i> Guardar Redes Sociales</button>
             </div>
 
-            <!-- 3. Gestionar Trabajos Subidos -->
+            <!-- Generador de Recibos -->
             <div class="admin-section">
-                <h3><i class="fas fa-images"></i> 3. Gestionar Trabajos (Borrar)</h3>
+                <h3><i class="fas fa-print"></i> 3. Generador de Recibos Térmicos (RawBT)</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div><label>Nombre del Cliente:</label><input type="text" id="recCliente" placeholder="Ej: Juan Pérez"></div>
+                    <div><label>Vehículo / Placa:</label><input type="text" id="recAuto" placeholder="Ej: Toyota Yaris - AA1234"></div>
+                </div>
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+                    <div><label>Servicio Realizado:</label><input type="text" id="recServicio" value="Apertura de puerta automotriz"></div>
+                    <div><label>Monto Cobrado ($):</label><input type="number" id="recMonto" placeholder="0.00"></div>
+                </div>
+                <label>Vista previa del recibo:</label>
+                <div id="reciboPreview">Llena los campos para generar el recibo...</div>
+                <div style="display: flex; gap: 1rem;">
+                    <button onclick="generarYEnviarRawBT()" style="background-color: #059669;"><i class="fas fa-print"></i> Imprimir en RawBT</button>
+                    <button onclick="copiarRecibo()" style="background-color: var(--gray);"><i class="fas fa-copy"></i> Copiar Texto</button>
+                </div>
+            </div>
+
+            <!-- Subir Trabajos -->
+            <div class="admin-section">
+                <h3><i class="fas fa-camera"></i> 4. Cargar Nuevo Trabajo</h3>
+                <label>Selecciona la foto del auto abierto:</label>
+                <input type="file" id="workImage" accept="image/*">
+                <label>Descripción del trabajo:</label>
+                <textarea id="workDesc" placeholder="Ej: Apertura exitosa sin daños de Kia Picanto en David..."></textarea>
+                <button onclick="subirTrabajo()"><i class="fas fa-upload"></i> Subir Trabajo a la Web</button>
+                <div id="loader"><i class="fas fa-spinner fa-spin"></i> Subiendo archivo... no cierres la página.</div>
+            </div>
+
+            <!-- Telegram -->
+            <div class="admin-section">
+                <h3><i class="fab fa-telegram" style="color:var(--telegram-blue);"></i> 5. Configurar Alertas por Telegram</h3>
+                <label>Token del Bot de Telegram (BotFather):</label>
+                <input type="text" id="tgBotToken" placeholder="Ej: 123456789:ABCdefGhiJKlmnoPQRstUVwxYZ">
+                <label>Chat ID de tu usuario o grupo:</label>
+                <input type="text" id="tgChatId" placeholder="Ej: 987654321">
+                <button onclick="guardarTelegram()" style="background-color: var(--telegram-blue);"><i class="fas fa-bell"></i> Guardar Configuración</button>
+            </div>
+
+            <!-- Gestionar Trabajos -->
+            <div class="admin-section">
+                <h3><i class="fas fa-images"></i> 6. Gestionar Trabajos Subidos</h3>
                 <div class="table-responsive">
                     <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>Foto</th>
-                                <th>Descripción</th>
-                                <th style="width: 120px;">Acción</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminWorksList">
-                            <!-- Lista generada por JS -->
-                        </tbody>
+                        <thead><tr><th>Foto</th><th>Descripción</th><th style="width: 110px;">Acción</th></tr></thead>
+                        <tbody id="adminWorksList"></tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- 4. Logo de la Empresa -->
-            <div class="admin-section">
-                <h3><i class="fas fa-image"></i> 4. Logo Principal</h3>
-                <label>Sube un logo (se mostrará redondo automáticamente):</label>
-                <input type="file" id="logoImage" accept="image/*">
-                <button onclick="cambiarLogo()"><i class="fas fa-sync-alt"></i> Actualizar Logo</button>
-            </div>
-
-            <!-- 5. Seguridad -->
-            <div class="admin-section">
-                <h3><i class="fas fa-lock"></i> 5. Seguridad del Panel</h3>
-                <label>Cambiar contraseña de Administrador:</label>
-                <input type="password" id="newPassword" placeholder="Escribe tu nueva clave secreta">
-                <button onclick="cambiarPassword()" style="background-color: var(--dark);"><i class="fas fa-key"></i> Guardar Nueva Clave</button>
-            </div>
-        </div>
-
-        <!-- GALERÍA PÚBLICA -->
-        <div class="gallery-container">
-            <h2 class="section-title">Últimos <span>Trabajos</span></h2>
-            <div id="galleryGrid" class="grid">
-                <!-- Las fotos se cargarán aquí -->
+            <!-- Logo y Seguridad -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="admin-section" style="margin-bottom:0;">
+                    <h3><i class="fas fa-image"></i> 7. Logo Principal</h3>
+                    <input type="file" id="logoImage" accept="image/*">
+                    <button onclick="cambiarLogo()"><i class="fas fa-sync-alt"></i> Actualizar Logo</button>
+                </div>
+                <div class="admin-section" style="margin-bottom:0;">
+                    <h3><i class="fas fa-lock"></i> 8. Seguridad</h3>
+                    <input type="password" id="newPassword" placeholder="Nueva clave de admin">
+                    <button onclick="cambiarPassword()" style="background-color: var(--dark);"><i class="fas fa-key"></i> Guardar Clave</button>
+                </div>
             </div>
         </div>
     </main>
 
-    <!-- Footer -->
     <footer>
-        <p><i class="fas fa-car"></i> Servicio Técnico Profesional | Cerrajería Automotriz y General</p>
-        <p id="footerTrigger" class="hidden-trigger">&copy; 2026 Cerrajería Móvil Chiriquí</p>
+        <p><i class="fas fa-car"></i> Servicio Técnico Profesional | Cerrajería Automotriz</p>
+        <p id="footerTrigger" class="hidden-trigger">© 2026 Cerrajería Móvil Chiriquí</p>
     </footer>
 
-    <!-- Modal de Login -->
+    <!-- Modal Admin -->
     <div id="loginModal" class="modal">
         <div class="modal-content">
-            <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Acceso Restringido</h2>
-            <p style="margin-bottom: 1rem; color: #666;">Ingresa tu clave de administrador</p>
-            <input type="password" id="adminPassInput" placeholder="Contraseña">
+            <h2 style="margin-bottom: 1.2rem; color: var(--dark);">Acceso Restringido</h2>
+            <input type="password" id="adminPassInput" placeholder="Contraseña de Administrador">
             <button onclick="verificarPassword()">Ingresar al Panel</button>
-            <button onclick="document.getElementById('loginModal').style.display='none'" style="background: transparent; color: #666; margin-top: 1rem; border: 1px solid #ccc;">Cancelar</button>
+            <button onclick="document.getElementById('loginModal').style.display='none'" style="background: transparent; color: #666; margin-top: 0.8rem; border: 1px solid #ccc;">Cancelar</button>
         </div>
     </div>
 
-    <!-- Scripts de Firebase (Módulos JS) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
         import { getFirestore, collection, addDoc, getDocs, doc, setDoc, getDoc, query, orderBy, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Tus credenciales de Firebase
         const firebaseConfig = {
             apiKey: "AIzaSyBwDgx2FR71FG1XCBW_HET5Ih_lOJKutMo",
             authDomain: "cerrajeria-movil-chiriqui.firebaseapp.com",
             projectId: "cerrajeria-movil-chiriqui",
             storageBucket: "cerrajeria-movil-chiriqui.firebasestorage.app",
             messagingSenderId: "970664932276",
-            appId: "1:970664932276:web:683ea206c1dfd4238af8e1",
-            measurementId: "G-RHNZSNNM9G"
+            appId: "1:970664932276:web:683ea206c1dfd4238af8e1"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -241,24 +400,33 @@
         const db = getFirestore(app);
 
         let currentAdminPass = "507Admin";
+        let waNumberGlobal = "";
+        let tgTokenGlobal = "";
+        let tgChatIdGlobal = "";
 
-        // Cargar Configuración (Logo, Contraseña y Redes)
         async function cargarConfiguracion() {
             try {
                 const configRef = doc(db, "settings", "config");
                 const configSnap = await getDoc(configRef);
                 if (configSnap.exists()) {
                     const data = configSnap.data();
-                    
                     if (data.adminPassword) currentAdminPass = data.adminPassword;
-                    
                     if (data.logoUrl) {
                         const imgEl = document.getElementById("siteLogo");
                         imgEl.src = data.logoUrl;
                         imgEl.style.display = "block";
                     }
+                    if (data.telegram) {
+                        tgTokenGlobal = data.telegram.token || "";
+                        tgChatIdGlobal = data.telegram.chatId || "";
+                        document.getElementById('tgBotToken').value = tgTokenGlobal;
+                        document.getElementById('tgChatId').value = tgChatIdGlobal;
+                    }
+                    
+                    const showForm = data.modules !== undefined && data.modules.showForm !== undefined ? data.modules.showForm : true;
+                    document.getElementById('chkShowFormulario').checked = showForm;
+                    document.getElementById('seccionCotizacion').style.display = showForm ? 'block' : 'none';
 
-                    // Llenar datos de Redes en Admin
                     if(data.social) {
                         document.getElementById('chkPhone').checked = data.social.showPhone || false;
                         document.getElementById('valPhone').value = data.social.valPhone || "";
@@ -271,236 +439,246 @@
                         document.getElementById('chkYt').checked = data.social.showYt || false;
                         document.getElementById('valYt').value = data.social.valYt || "";
                         
+                        waNumberGlobal = data.social.valWa ? data.social.valWa.replace(/\+/g, '').replace(/ /g, '').replace(/-/g, '') : "";
                         renderSocialIcons(data.social);
                     }
-                } else {
-                    await setDoc(configRef, { adminPassword: "507Admin", logoUrl: "", social: {} });
                 }
-            } catch (error) {
-                console.warn("Base de datos en proceso de configuración inicial.");
-            }
+            } catch (error) { console.warn("Iniciando base de datos."); }
         }
 
-        // Mostrar Redes Sociales al Público
+        window.guardarModulos = async () => {
+            const showForm = document.getElementById('chkShowFormulario').checked;
+            try {
+                await setDoc(doc(db, "settings", "config"), { modules: { showForm: showForm } }, { merge: true });
+                document.getElementById('seccionCotizacion').style.display = showForm ? 'block' : 'none';
+                alert("Configuración de módulos guardada.");
+            } catch (e) { alert("Error: " + e.message); }
+        };
+
         function renderSocialIcons(social) {
             const bar = document.getElementById("publicSocialBar");
+            const btnWa = document.getElementById("btnFloatingWa");
             bar.innerHTML = "";
-            if(!social) return;
+            
+            if (social.showWa && social.valWa) {
+                bar.innerHTML += `<a href="https://wa.me/${waNumberGlobal}" class="contact-pill" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366;"></i><span class="label">WhatsApp</span></a>`;
+                btnWa.href = `https://wa.me/${waNumberGlobal}`;
+                btnWa.style.display = "flex";
+            } else { btnWa.style.display = "none"; }
 
             if (social.showPhone && social.valPhone) {
-                bar.innerHTML += `<a href="tel:${social.valPhone}" class="social-icon" target="_blank" title="Llamar"><i class="fas fa-phone"></i></a>`;
+                bar.innerHTML += `<a href="tel:${social.valPhone}" class="contact-pill"><i class="fas fa-phone"></i><span class="label">${social.valPhone}</span></a>`;
             }
-            if (social.showWa && social.valWa) {
-                // Limpiar caracteres para enlace de WhatsApp
-                const cleanNum = social.valWa.replace(/\+/g, '').replace(/ /g, '').replace(/-/g, '');
-                bar.innerHTML += `<a href="https://wa.me/${cleanNum}" class="social-icon" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>`;
-            }
-            if (social.showIg && social.valIg) {
-                bar.innerHTML += `<a href="${social.valIg}" class="social-icon" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>`;
-            }
-            if (social.showFb && social.valFb) {
-                bar.innerHTML += `<a href="${social.valFb}" class="social-icon" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>`;
-            }
-            if (social.showYt && social.valYt) {
-                bar.innerHTML += `<a href="${social.valYt}" class="social-icon" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>`;
-            }
+            if (social.showIg && social.valIg) bar.innerHTML += `<a href="${social.valIg}" class="contact-pill" target="_blank"><i class="fab fa-instagram" style="color:#E1306C;"></i></a>`;
+            if (social.showFb && social.valFb) bar.innerHTML += `<a href="${social.valFb}" class="contact-pill" target="_blank"><i class="fab fa-facebook" style="color:#1877F2;"></i></a>`;
+            if (social.showYt && social.valYt) bar.innerHTML += `<a href="${social.valYt}" class="contact-pill" target="_blank"><i class="fab fa-youtube" style="color:#FF0000;"></i></a>`;
         }
 
-        // Cargar Trabajos (Para Galería Pública y Tabla de Administrador)
+        window.solicitarRescateGPS = () => {
+            if(!waNumberGlobal) return alert("Por favor, configura tu número de WhatsApp en el panel de administrador primero.");
+            
+            const btn = document.getElementById('btnRescate');
+            const originalHTML = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Obteniendo coordenadas...';
+            btn.style.pointerEvents = "none";
+
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition((pos) => {
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
+                    const mapsUrl = `https://maps.google.com/?q=${lat},${lon}`;
+                    const texto = `🚨 *¡EMERGENCIA DE APERTURA!* 🚨\nHola, me quedé fuera de mi auto y necesito asistencia urgente.\n\n📍 *Mi ubicación GPS exacta es:* ${mapsUrl}`;
+                    
+                    btn.innerHTML = originalHTML;
+                    btn.style.pointerEvents = "auto";
+                    
+                    window.location.href = `https://wa.me/${waNumberGlobal}?text=${encodeURIComponent(texto)}`;
+                }, (error) => {
+                    console.warn(error);
+                    btn.innerHTML = originalHTML;
+                    btn.style.pointerEvents = "auto";
+                    const texto = `🚨 *¡EMERGENCIA DE APERTURA!* 🚨\nHola, me quedé fuera de mi auto en... (escribe aquí tu ubicación)`;
+                    window.location.href = `https://wa.me/${waNumberGlobal}?text=${encodeURIComponent(texto)}`;
+                }, { enableHighAccuracy: true, timeout: 10000 });
+            } else {
+                btn.innerHTML = originalHTML;
+                btn.style.pointerEvents = "auto";
+                window.location.href = `https://wa.me/${waNumberGlobal}?text=Hola,%20necesito%20apertura%20urgente%20de%20mi%20auto.`;
+            }
+        };
+
+        function actualizarVistaRecibo() {
+            const cliente = document.getElementById("recCliente").value || "Cliente General";
+            const auto = document.getElementById("recAuto").value || "No especificado";
+            const servicio = document.getElementById("recServicio").value || "Apertura Automotriz";
+            const monto = parseFloat(document.getElementById("recMonto").value || 0).toFixed(2);
+            const fecha = new Date().toLocaleDateString("es-PA");
+            const texto = `================================\n CERRAJERÍA MÓVIL CHIRIQUÍ\n   Especialistas Automotrices\n================================\nFecha: ${fecha}\nCliente: ${cliente}\nVehículo: ${auto}\n--------------------------------\nServicio: ${servicio}\nTOTAL A PAGAR: $${monto}\n================================\n¡Gracias por confiar en nosotros!`;
+            document.getElementById("reciboPreview").innerText = texto;
+            return texto;
+        }
+
+        document.getElementById("recCliente").addEventListener("input", actualizarVistaRecibo);
+        document.getElementById("recAuto").addEventListener("input", actualizarVistaRecibo);
+        document.getElementById("recServicio").addEventListener("input", actualizarVistaRecibo);
+        document.getElementById("recMonto").addEventListener("input", actualizarVistaRecibo);
+
+        window.generarYEnviarRawBT = () => {
+            const texto = actualizarVistaRecibo();
+            const rawbtUrl = "intent:#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;S.data=" + encodeURIComponent(texto) + ";end;";
+            window.location.href = rawbtUrl;
+        };
+
+        window.copiarRecibo = () => {
+            const texto = actualizarVistaRecibo();
+            navigator.clipboard.writeText(texto).then(() => alert("¡Recibo copiado al portapapeles!"));
+        };
+
+        window.guardarTelegram = async () => {
+            const tgData = { token: document.getElementById('tgBotToken').value.trim(), chatId: document.getElementById('tgChatId').value.trim() };
+            try {
+                await setDoc(doc(db, "settings", "config"), { telegram: tgData }, { merge: true });
+                tgTokenGlobal = tgData.token; tgChatIdGlobal = tgData.chatId;
+                alert("¡Configuración de Telegram guardada!");
+            } catch (e) { alert("Error: " + e.message); }
+        };
+
+        window.enviarAlertaTelegram = async () => {
+            const contacto = document.getElementById("cliContacto").value.trim();
+            const auto = document.getElementById("cliAuto").value.trim();
+            const detalle = document.getElementById("cliDetalle").value.trim();
+            if(!contacto || !auto) return alert("Por favor, llena al menos tu nombre/teléfono y el modelo del auto.");
+            const mensaje = `🔑 *NUEVA CONSULTA WEB*\n\n👤 *Contacto:* ${contacto}\n🚗 *Vehículo:* ${auto}\n📝 *Detalle:* ${detalle || 'Sin detalles'}`;
+            if(!tgTokenGlobal || !tgChatIdGlobal) {
+                if(!waNumberGlobal) return alert("El sistema no está configurado aún para recibir alertas.");
+                window.location.href = `https://wa.me/${waNumberGlobal}?text=${encodeURIComponent(mensaje)}`;
+                return;
+            }
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${tgTokenGlobal}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: tgChatIdGlobal, text: mensaje, parse_mode: 'Markdown' }) });
+                if(res.ok) {
+                    alert("¡Tu consulta fue enviada con éxito! Te contactaremos pronto.");
+                    document.getElementById("cliContacto").value = ""; document.getElementById("cliAuto").value = ""; document.getElementById("cliDetalle").value = "";
+                } else { throw new Error("Error en API de Telegram"); }
+            } catch(e) { window.location.href = `https://wa.me/${waNumberGlobal}?text=${encodeURIComponent(mensaje)}`; }
+        };
+
         window.cargarTrabajos = async () => {
             const grid = document.getElementById("galleryGrid");
             const adminList = document.getElementById("adminWorksList");
-            grid.innerHTML = "";
-            adminList.innerHTML = "";
-            
+            grid.innerHTML = ""; adminList.innerHTML = "";
             try {
                 const q = query(collection(db, "works"), orderBy("timestamp", "desc"));
                 const querySnapshot = await getDocs(q);
-                
                 if(querySnapshot.empty) {
                     grid.innerHTML = "<p style='grid-column: 1/-1; text-align: center; color: #666;'>Aún no hay trabajos en la galería.</p>";
                     adminList.innerHTML = "<tr><td colspan='3' style='text-align: center;'>No hay archivos subidos.</td></tr>";
                     return;
                 }
-
                 querySnapshot.forEach((docSnap) => {
                     const data = docSnap.data();
-                    const docId = docSnap.id;
-                    const path = data.storagePath || ''; // Ruta para poder borrar la imagen
-
-                    // Generar tarjeta pública
-                    grid.innerHTML += `
-                        <div class="card">
-                            <img src="${data.imageUrl}" alt="Trabajo Cerrajería Automotriz">
-                            <div class="desc">${data.description}</div>
-                        </div>
-                    `;
-
-                    // Generar fila en panel administrador
-                    adminList.innerHTML += `
-                        <tr>
-                            <td><img src="${data.imageUrl}" alt="miniatura"></td>
-                            <td style="font-size: 0.9rem;">${data.description}</td>
-                            <td>
-                                <button class="btn-delete" onclick="borrarTrabajo('${docId}', '${path}')">
-                                    <i class="fas fa-trash-alt"></i> Borrar
-                                </button>
-                            </td>
-                        </tr>
-                    `;
+                    grid.innerHTML += `<div class="card"><img src="${data.imageUrl}" alt="Apertura de auto"><div class="desc">${data.description}</div></div>`;
+                    adminList.innerHTML += `<tr><td><img src="${data.imageUrl}"></td><td style="font-size:0.9rem;">${data.description}</td><td><button class="btn-delete" onclick="borrarTrabajo('${docSnap.id}', '${data.storagePath || ''}')"><i class="fas fa-trash"></i> Borrar</button></td></tr>`;
                 });
-            } catch (error) {
-                grid.innerHTML = "<p style='grid-column: 1/-1; text-align: center;'>Error al cargar datos. Verifica las reglas de Firestore.</p>";
-            }
-        }
+            } catch (error) { grid.innerHTML = "<p style='grid-column: 1/-1; text-align: center;'>Error de conexión con Firestore.</p>"; }
+        };
 
-        // --- LÓGICA DE ADMINISTRACIÓN ---
-
-        document.getElementById('footerTrigger').addEventListener('dblclick', () => {
-            document.getElementById('loginModal').style.display = 'flex';
-        });
-
-        window.verificarPassword = () => {
-            const pass = document.getElementById('adminPassInput').value;
-            if (pass === currentAdminPass) {
-                document.getElementById('loginModal').style.display = 'none';
-                document.getElementById('adminPanel').style.display = 'block';
-                document.getElementById('adminPassInput').value = '';
-                window.scrollTo(0, document.getElementById('adminPanel').offsetTop - 20);
-            } else {
-                alert("Clave incorrecta. Intenta de nuevo.");
-            }
-        }
-
-        window.cerrarAdmin = () => {
-            document.getElementById('adminPanel').style.display = 'none';
-            window.scrollTo(0, 0);
-        }
-
-        window.cambiarPassword = async () => {
-            const newPass = document.getElementById("newPassword").value;
-            if(newPass.length < 4) return alert("La clave debe tener al menos 4 caracteres.");
-            try {
-                await setDoc(doc(db, "settings", "config"), { adminPassword: newPass }, { merge: true });
-                currentAdminPass = newPass;
-                alert("¡Clave actualizada con éxito!");
-                document.getElementById("newPassword").value = "";
-            } catch (error) {
-                alert("Error al guardar: " + error.message);
-            }
-        }
-
-        // Guardar configuración de redes
         window.guardarRedes = async () => {
             const socialData = {
-                showPhone: document.getElementById('chkPhone').checked,
-                valPhone: document.getElementById('valPhone').value,
-                showWa: document.getElementById('chkWa').checked,
-                valWa: document.getElementById('valWa').value,
-                showIg: document.getElementById('chkIg').checked,
-                valIg: document.getElementById('valIg').value,
-                showFb: document.getElementById('chkFb').checked,
-                valFb: document.getElementById('valFb').value,
-                showYt: document.getElementById('chkYt').checked,
-                valYt: document.getElementById('valYt').value
+                showPhone: document.getElementById('chkPhone').checked, valPhone: document.getElementById('valPhone').value,
+                showWa: document.getElementById('chkWa').checked, valWa: document.getElementById('valWa').value,
+                showIg: document.getElementById('chkIg').checked, valIg: document.getElementById('valIg').value,
+                showFb: document.getElementById('chkFb').checked, valFb: document.getElementById('valFb').value,
+                showYt: document.getElementById('chkYt').checked, valYt: document.getElementById('valYt').value
             };
-
             try {
                 await setDoc(doc(db, "settings", "config"), { social: socialData }, { merge: true });
+                waNumberGlobal = socialData.valWa ? socialData.valWa.replace(/\+/g, '').replace(/ /g, '').replace(/-/g, '') : "";
                 alert("¡Redes sociales actualizadas!");
-                renderSocialIcons(socialData); // Actualizar botones arriba en tiempo real
-            } catch (error) {
-                alert("Error al guardar redes: " + error.message);
-            }
-        }
+                renderSocialIcons(socialData);
+            } catch (e) { alert("Error: " + e.message); }
+        };
 
-        // Subir Trabajo (Guardando la ruta para poder borrarlo después)
         window.subirTrabajo = async () => {
             const fileInput = document.getElementById("workImage");
             const desc = document.getElementById("workDesc").value;
-            
-            if (!fileInput.files[0] || !desc) {
-                return alert("Por favor, selecciona una foto y escribe una descripción.");
-            }
-
-            document.getElementById("loader").style.display = "block";
-
+            const loader = document.getElementById("loader");
+            if (!fileInput.files.length || !desc.trim()) return alert("Debes seleccionar una foto y escribir una descripción.");
+            const file = fileInput.files[0];
+            const fileName = `works/${Date.now()}_${file.name}`;
+            loader.style.display = "block";
             try {
-                const file = fileInput.files[0];
-                const nombreArchivo = Date.now() + "_" + file.name.replace(/[^a-zA-Z0-9.]/g, ''); // Limpiar nombre
-                const rutaStorage = 'trabajos/' + nombreArchivo;
-                const storageRef = ref(storage, rutaStorage);
-                
+                const storageRef = ref(storage, fileName);
                 await uploadBytes(storageRef, file);
-                const imageUrl = await getDownloadURL(storageRef);
+                const url = await getDownloadURL(storageRef);
+                await addDoc(collection(db, "works"), { imageUrl: url, storagePath: fileName, description: desc, timestamp: new Date() });
+                alert("¡Trabajo subido a la página con éxito!");
+                fileInput.value = ""; document.getElementById("workDesc").value = "";
+                cargarTrabajos();
+            } catch (error) { alert("Error al subir archivo."); console.error(error); }
+            finally { loader.style.display = "none"; }
+        };
 
-                await addDoc(collection(db, "works"), {
-                    imageUrl: imageUrl,
-                    storagePath: rutaStorage, // <-- Muy importante para poder borrar la foto luego
-                    description: desc,
-                    timestamp: Date.now()
-                });
-
-                alert("¡Trabajo automotriz subido con éxito!");
-                fileInput.value = "";
-                document.getElementById("workDesc").value = "";
-                cargarTrabajos(); // Recargar tablas
-
-            } catch (error) {
-                alert("Error al subir: \n" + error.message);
-            } finally {
-                document.getElementById("loader").style.display = "none";
-            }
-        }
-
-        // BORRAR TRABAJO (De la Base de datos y del Storage)
-        window.borrarTrabajo = async (docId, storagePath) => {
-            if(!confirm("¿Estás 100% seguro de querer borrar esta imagen y su descripción? Esta acción no se puede deshacer.")) return;
-
+        window.borrarTrabajo = async (docId, path) => {
+            if(!confirm("¿Seguro que deseas eliminar permanentemente este trabajo?")) return;
             try {
-                // 1. Borrar documento de texto de Firestore
                 await deleteDoc(doc(db, "works", docId));
-
-                // 2. Intentar borrar la imagen física de Storage
-                if(storagePath) {
-                    const fileRef = ref(storage, storagePath);
-                    await deleteObject(fileRef).catch(e => console.warn("La imagen no existía en Storage o error de ruta."));
-                }
-                
-                alert("Trabajo eliminado correctamente.");
-                cargarTrabajos(); // Recargar visualmente
-
-            } catch (error) {
-                alert("Hubo un problema al borrar: " + error.message);
-            }
-        }
+                if(path) await deleteObject(ref(storage, path));
+                alert("Trabajo eliminado de la página.");
+                cargarTrabajos();
+            } catch(e) { alert("Error al borrar: " + e.message); }
+        };
 
         window.cambiarLogo = async () => {
             const fileInput = document.getElementById("logoImage");
-            if (!fileInput.files[0]) return alert("Selecciona una imagen para tu logo.");
-
+            if (!fileInput.files.length) return alert("Selecciona un logo primero.");
             try {
                 const file = fileInput.files[0];
-                const storageRef = ref(storage, 'config/logo_oficial.png');
-                
+                const storageRef = ref(storage, 'config/logo_principal');
                 await uploadBytes(storageRef, file);
-                const logoUrl = await getDownloadURL(storageRef);
-
-                await setDoc(doc(db, "settings", "config"), { logoUrl: logoUrl }, { merge: true });
-                
+                const url = await getDownloadURL(storageRef);
+                await setDoc(doc(db, "settings", "config"), { logoUrl: url }, { merge: true });
                 const imgEl = document.getElementById("siteLogo");
-                imgEl.src = logoUrl;
-                imgEl.style.display = "block";
-                
-                alert("¡Logo actualizado! Ya es visible y redondo en la página principal.");
-            } catch (error) {
-                alert("Error al actualizar: " + error.message);
-            }
-        }
+                imgEl.src = url; imgEl.style.display = "block";
+                alert("¡Logo actualizado en la web!");
+            } catch (e) { alert("Error al subir logo."); console.error(e); }
+        };
 
-        // Inicializar
-        cargarConfiguracion();
-        cargarTrabajos();
+        window.cambiarPassword = async () => {
+            const newPass = document.getElementById("newPassword").value;
+            if(!newPass.trim()) return alert("Ingresa una clave válida.");
+            try {
+                await setDoc(doc(db, "settings", "config"), { adminPassword: newPass }, { merge: true });
+                currentAdminPass = newPass;
+                alert("¡Contraseña de administrador actualizada!");
+                document.getElementById("newPassword").value = "";
+            } catch (e) { alert("Error al actualizar la contraseña."); }
+        };
+
+        // ADMIN LOGIN
+        let clickCount = 0;
+        let lastClick = 0;
+        document.getElementById("footerTrigger").addEventListener("click", () => {
+            const now = Date.now();
+            if (now - lastClick > 1000) clickCount = 0;
+            clickCount++; lastClick = now;
+            if (clickCount >= 5) { clickCount = 0; document.getElementById("loginModal").style.display = "flex"; }
+        });
+
+        window.verificarPassword = () => {
+            const input = document.getElementById("adminPassInput").value;
+            if (input === currentAdminPass) {
+                document.getElementById("loginModal").style.display = "none";
+                document.getElementById("adminPanel").style.display = "block";
+                document.getElementById("adminPassInput").value = "";
+                document.getElementById("adminPanel").scrollIntoView({ behavior: 'smooth' });
+                actualizarVistaRecibo();
+            } else { alert("Contraseña incorrecta"); }
+        };
+        window.cerrarAdmin = () => { document.getElementById("adminPanel").style.display = "none"; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+        window.addEventListener("load", () => { cargarConfiguracion(); cargarTrabajos(); });
     </script>
 </body>
 </html>
