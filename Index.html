@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerrajería Móvil Chiriquí - Especialistas Automotrices</title>
+    <!-- Importamos iconos profesionales gratuitos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Diseño Profesional y Moderno */
+        :root {
+            --primary: #f59e0b; /* Dorado / Naranja */
+            --primary-hover: #d97706;
+            --dark: #111827; /* Gris muy oscuro casi negro */
+            --darker: #030712;
+            --light: #f9fafb; /* Fondo claro */
+            --gray: #4b5563;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        
+        /* Header y Logo */
+        header { background-color: var(--dark); color: white; padding: 1.5rem 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; border-bottom: 4px solid var(--primary); }
+        .logo-container { position: relative; margin-bottom: 1rem; }
+        /* Logo redondo y llamativo */
+        #siteLogo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); display: none; background-color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .site-title { font-size: 2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: white; }
+        .site-subtitle { color: var(--primary); font-size: 1.1rem; font-weight: 500; }
+        
+        /* Barra de Redes Sociales */
+        .social-bar { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1rem; }
+        .social-icon { font-size: 1.8rem; color: white; text-decoration: none; transition: transform 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+        .social-icon:hover { color: var(--primary); transform: translateY(-3px); background: rgba(255,255,255,0.2); }
+        
+        /* Hero Section (Enfoque Automotriz) */
+        .hero { text-align: center; padding: 5rem 1rem; background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.95)), url('https://images.unsplash.com/photo-1563720225642-1e78eb512c1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; color: white; }
+        .hero h1 { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.3rem; max-width: 700px; margin: 0 auto; color: #e5e7eb; }
+        
+        /* Gallery */
+        .gallery-container { padding: 4rem 1rem; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--dark); text-transform: uppercase; }
+        .section-title span { color: var(--primary); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .card img { width: 100%; height: 280px; object-fit: cover; border-bottom: 3px solid var(--primary); }
+        .card .desc { padding: 1.5rem; color: var(--gray); font-size: 1.1rem; }
+        
+        /* Footer */
+        footer { background-color: var(--darker); color: white; text-align: center; padding: 2rem; border-top: 1px solid #333; }
+        .hidden-trigger { cursor: default; user-select: none; opacity: 0.5; font-size: 0.9rem; margin-top: 1rem; display: inline-block; }
+
+        /* Modal & Botones Generales */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(5px); }
+        .modal-content { background: white; padding: 2.5rem; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .modal-content input { width: 100%; padding: 1rem; margin: 1rem 0; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; }
+        
+        button { background-color: var(--primary); color: white; border: none; padding: 1rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1.1rem; transition: background 0.3s; }
+        button:hover { background-color: var(--primary-hover); }
+        
+        /* Panel de Administración */
+        .admin-panel { display: none; max-width: 900px; margin: 3rem auto; background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .admin-panel h2 { margin-bottom: 2rem; color: var(--dark); font-size: 2rem; text-align: center; border-bottom: 3px solid var(--primary); padding-bottom: 1rem; }
+        .admin-section { margin-bottom: 2.5rem; padding: 1.5rem; background: var(--light); border-radius: 10px; border: 1px solid #e5e7eb; }
+        .admin-section h3 { margin-bottom: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        .admin-section label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: var(--dark); }
+        .admin-section input[type="file"], .admin-section textarea, .admin-section input[type="password"], .admin-section input[type="text"] { width: 100%; margin-bottom: 1.2rem; padding: 0.8rem; border: 1px solid #d1d5db; border-radius: 6px; }
+        .admin-section textarea { resize: vertical; min-height: 120px; }
+        
+        /* Redes Switch */
+        .social-input-group { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; background: white; padding: 0.8rem; border-radius: 6px; border: 1px solid #e5e7eb; }
+        .social-input-group input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary); }
+        .social-input-group label { margin: 0; min-width: 120px; display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
+        .social-input-group input[type="text"] { margin: 0; flex-grow: 1; }
+
+        /* Tabla Gestor de Trabajos */
+        .table-responsive { overflow-x: auto; }
+        .admin-table { width: 100%; border-collapse: collapse; background: white; }
+        .admin-table th, .admin-table td { border: 1px solid #e5e7eb; padding: 1rem; text-align: left; vertical-align: middle; }
+        .admin-table th { background: var(--dark); color: white; }
+        .admin-table img { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; }
+        .btn-delete { background-color: #dc2626; padding: 0.5rem; font-size: 0.9rem; width: auto; margin-top: 0; display: flex; align-items: center; gap: 0.5rem; justify-content: center; }
+        .btn-delete:hover { background-color: #b91c1c; }
+
+        #loader { display: none; color: var(--primary); font-weight: bold; text-align: center; margin-top: 1rem; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Header con Logo y Redes Sociales -->
+    <header>
+        <div class="logo-container">
+            <img id="siteLogo" src="" alt="Logo Cerrajería">
+        </div>
+        <div class="site-title">Cerrajería Móvil Chiriquí</div>
+        <div class="site-subtitle">Especialistas en Seguridad Automotriz y Residencial</div>
+        
+        <!-- Aquí se inyectan las redes sociales si están activas -->
+        <div class="social-bar" id="publicSocialBar"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Expertos en Apertura de Autos</h1>
+        <p>Soluciones rápidas, precisas y sin daños para tu vehículo. Equipamiento avanzado y atención profesional en toda la provincia de Chiriquí. ¡Llegamos donde estés!</p>
+    </div>
+
+    <main>
+        <!-- PANEL DE ADMINISTRACIÓN (Oculto) -->
+        <div id="adminPanel" class="admin-panel">
+            <h2><i class="fas fa-cogs"></i> Panel de Administración</h2>
+            <button onclick="cerrarAdmin()" style="margin-bottom: 2rem; background-color: #4b5563;">Cerrar Panel Seguro</button>
+            
+            <!-- 1. Subir Trabajo -->
+            <div class="admin-section">
+                <h3><i class="fas fa-camera"></i> 1. Cargar Nuevo Trabajo</h3>
+                <label>Selecciona la foto del vehículo o trabajo:</label>
+                <input type="file" id="workImage" accept="image/*">
+                <label>Descripción detallada y profesional:</label>
+                <textarea id="workDesc" placeholder="Ej: Apertura exitosa sin daños de Hyundai Grand i10. Cliente atendido en David..."></textarea>
+                <button onclick="subirTrabajo()"><i class="fas fa-upload"></i> Subir Trabajo a la Web</button>
+                <div id="loader"><i class="fas fa-spinner fa-spin"></i> Subiendo archivo... no cierres la página.</div>
+            </div>
+
+            <!-- 2. Gestionar Redes Sociales y Contacto -->
+            <div class="admin-section">
+                <h3><i class="fas fa-share-alt"></i> 2. Botones de Contacto y Redes</h3>
+                <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">Marca la casilla izquierda para que el botón aparezca en tu página.</p>
+                
+                <div class="social-input-group">
+                    <input type="checkbox" id="chkPhone">
+                    <label><i class="fas fa-phone"></i> Teléfono</label>
+                    <input type="text" id="valPhone" placeholder="Ej: +50760001111">
+                </div>
+                <div class="social-input-group">
+                    <input type="checkbox" id="chkWa">
+                    <label><i class="fab fa-whatsapp"></i> WhatsApp</label>
+                    <input type="text" id="valWa" placeholder="Ej: +50760001111 (Código sin espacios)">
+                </div>
+                <div class="social-input-group">
+                    <input type="checkbox" id="chkIg">
+                    <label><i class="fab fa-instagram"></i> Instagram</label>
+                    <input type="text" id="valIg" placeholder="Pega el enlace completo de tu perfil">
+                </div>
+                <div class="social-input-group">
+                    <input type="checkbox" id="chkFb">
+                    <label><i class="fab fa-facebook"></i> Facebook</label>
+                    <input type="text" id="valFb" placeholder="Pega el enlace completo de tu página">
+                </div>
+                <div class="social-input-group">
+                    <input type="checkbox" id="chkYt">
+                    <label><i class="fab fa-youtube"></i> YouTube</label>
+                    <input type="text" id="valYt" placeholder="Pega el enlace completo de tu canal">
+                </div>
+                <button onclick="guardarRedes()"><i class="fas fa-save"></i> Guardar Redes Sociales</button>
+            </div>
+
+            <!-- 3. Gestionar Trabajos Subidos -->
+            <div class="admin-section">
+                <h3><i class="fas fa-images"></i> 3. Gestionar Trabajos (Borrar)</h3>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Descripción</th>
+                                <th style="width: 120px;">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminWorksList">
+                            <!-- Lista generada por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. Logo de la Empresa -->
+            <div class="admin-section">
+                <h3><i class="fas fa-image"></i> 4. Logo Principal</h3>
+                <label>Sube un logo (se mostrará redondo automáticamente):</label>
+                <input type="file" id="logoImage" accept="image/*">
+                <button onclick="cambiarLogo()"><i class="fas fa-sync-alt"></i> Actualizar Logo</button>
+            </div>
+
+            <!-- 5. Seguridad -->
+            <div class="admin-section">
+                <h3><i class="fas fa-lock"></i> 5. Seguridad del Panel</h3>
+                <label>Cambiar contraseña de Administrador:</label>
+                <input type="password" id="newPassword" placeholder="Escribe tu nueva clave secreta">
+                <button onclick="cambiarPassword()" style="background-color: var(--dark);"><i class="fas fa-key"></i> Guardar Nueva Clave</button>
+            </div>
+        </div>
+
+        <!-- GALERÍA PÚBLICA -->
+        <div class="gallery-container">
+            <h2 class="section-title">Últimos <span>Trabajos</span></h2>
+            <div id="galleryGrid" class="grid">
+                <!-- Las fotos se cargarán aquí -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p><i class="fas fa-car"></i> Servicio Técnico Profesional | Cerrajería Automotriz y General</p>
+        <p id="footerTrigger" class="hidden-trigger">&copy; 2026 Cerrajería Móvil Chiriquí</p>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Acceso Restringido</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Ingresa tu clave de administrador</p>
+            <input type="password" id="adminPassInput" placeholder="Contraseña">
+            <button onclick="verificarPassword()">Ingresar al Panel</button>
+            <button onclick="document.getElementById('loginModal').style.display='none'" style="background: transparent; color: #666; margin-top: 1rem; border: 1px solid #ccc;">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- Scripts de Firebase (Módulos JS) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, setDoc, getDoc, query, orderBy, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Tus credenciales de Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBwDgx2FR71FG1XCBW_HET5Ih_lOJKutMo",
+            authDomain: "cerrajeria-movil-chiriqui.firebaseapp.com",
+            projectId: "cerrajeria-movil-chiriqui",
+            storageBucket: "cerrajeria-movil-chiriqui.firebasestorage.app",
+            messagingSenderId: "970664932276",
+            appId: "1:970664932276:web:683ea206c1dfd4238af8e1",
+            measurementId: "G-RHNZSNNM9G"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const storage = getStorage(app);
+        const db = getFirestore(app);
+
+        let currentAdminPass = "507Admin";
+
+        // Cargar Configuración (Logo, Contraseña y Redes)
+        async function cargarConfiguracion() {
+            try {
+                const configRef = doc(db, "settings", "config");
+                const configSnap = await getDoc(configRef);
+                if (configSnap.exists()) {
+                    const data = configSnap.data();
+                    
+                    if (data.adminPassword) currentAdminPass = data.adminPassword;
+                    
+                    if (data.logoUrl) {
+                        const imgEl = document.getElementById("siteLogo");
+                        imgEl.src = data.logoUrl;
+                        imgEl.style.display = "block";
+                    }
+
+                    // Llenar datos de Redes en Admin
+                    if(data.social) {
+                        document.getElementById('chkPhone').checked = data.social.showPhone || false;
+                        document.getElementById('valPhone').value = data.social.valPhone || "";
+                        document.getElementById('chkWa').checked = data.social.showWa || false;
+                        document.getElementById('valWa').value = data.social.valWa || "";
+                        document.getElementById('chkIg').checked = data.social.showIg || false;
+                        document.getElementById('valIg').value = data.social.valIg || "";
+                        document.getElementById('chkFb').checked = data.social.showFb || false;
+                        document.getElementById('valFb').value = data.social.valFb || "";
+                        document.getElementById('chkYt').checked = data.social.showYt || false;
+                        document.getElementById('valYt').value = data.social.valYt || "";
+                        
+                        renderSocialIcons(data.social);
+                    }
+                } else {
+                    await setDoc(configRef, { adminPassword: "507Admin", logoUrl: "", social: {} });
+                }
+            } catch (error) {
+                console.warn("Base de datos en proceso de configuración inicial.");
+            }
+        }
+
+        // Mostrar Redes Sociales al Público
+        function renderSocialIcons(social) {
+            const bar = document.getElementById("publicSocialBar");
+            bar.innerHTML = "";
+            if(!social) return;
+
+            if (social.showPhone && social.valPhone) {
+                bar.innerHTML += `<a href="tel:${social.valPhone}" class="social-icon" target="_blank" title="Llamar"><i class="fas fa-phone"></i></a>`;
+            }
+            if (social.showWa && social.valWa) {
+                // Limpiar caracteres para enlace de WhatsApp
+                const cleanNum = social.valWa.replace(/\+/g, '').replace(/ /g, '').replace(/-/g, '');
+                bar.innerHTML += `<a href="https://wa.me/${cleanNum}" class="social-icon" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>`;
+            }
+            if (social.showIg && social.valIg) {
+                bar.innerHTML += `<a href="${social.valIg}" class="social-icon" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>`;
+            }
+            if (social.showFb && social.valFb) {
+                bar.innerHTML += `<a href="${social.valFb}" class="social-icon" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>`;
+            }
+            if (social.showYt && social.valYt) {
+                bar.innerHTML += `<a href="${social.valYt}" class="social-icon" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>`;
+            }
+        }
+
+        // Cargar Trabajos (Para Galería Pública y Tabla de Administrador)
+        window.cargarTrabajos = async () => {
+            const grid = document.getElementById("galleryGrid");
+            const adminList = document.getElementById("adminWorksList");
+            grid.innerHTML = "";
+            adminList.innerHTML = "";
+            
+            try {
+                const q = query(collection(db, "works"), orderBy("timestamp", "desc"));
+                const querySnapshot = await getDocs(q);
+                
+                if(querySnapshot.empty) {
+                    grid.innerHTML = "<p style='grid-column: 1/-1; text-align: center; color: #666;'>Aún no hay trabajos en la galería.</p>";
+                    adminList.innerHTML = "<tr><td colspan='3' style='text-align: center;'>No hay archivos subidos.</td></tr>";
+                    return;
+                }
+
+                querySnapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const docId = docSnap.id;
+                    const path = data.storagePath || ''; // Ruta para poder borrar la imagen
+
+                    // Generar tarjeta pública
+                    grid.innerHTML += `
+                        <div class="card">
+                            <img src="${data.imageUrl}" alt="Trabajo Cerrajería Automotriz">
+                            <div class="desc">${data.description}</div>
+                        </div>
+                    `;
+
+                    // Generar fila en panel administrador
+                    adminList.innerHTML += `
+                        <tr>
+                            <td><img src="${data.imageUrl}" alt="miniatura"></td>
+                            <td style="font-size: 0.9rem;">${data.description}</td>
+                            <td>
+                                <button class="btn-delete" onclick="borrarTrabajo('${docId}', '${path}')">
+                                    <i class="fas fa-trash-alt"></i> Borrar
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (error) {
+                grid.innerHTML = "<p style='grid-column: 1/-1; text-align: center;'>Error al cargar datos. Verifica las reglas de Firestore.</p>";
+            }
+        }
+
+        // --- LÓGICA DE ADMINISTRACIÓN ---
+
+        document.getElementById('footerTrigger').addEventListener('dblclick', () => {
+            document.getElementById('loginModal').style.display = 'flex';
+        });
+
+        window.verificarPassword = () => {
+            const pass = document.getElementById('adminPassInput').value;
+            if (pass === currentAdminPass) {
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('adminPassInput').value = '';
+                window.scrollTo(0, document.getElementById('adminPanel').offsetTop - 20);
+            } else {
+                alert("Clave incorrecta. Intenta de nuevo.");
+            }
+        }
+
+        window.cerrarAdmin = () => {
+            document.getElementById('adminPanel').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        window.cambiarPassword = async () => {
+            const newPass = document.getElementById("newPassword").value;
+            if(newPass.length < 4) return alert("La clave debe tener al menos 4 caracteres.");
+            try {
+                await setDoc(doc(db, "settings", "config"), { adminPassword: newPass }, { merge: true });
+                currentAdminPass = newPass;
+                alert("¡Clave actualizada con éxito!");
+                document.getElementById("newPassword").value = "";
+            } catch (error) {
+                alert("Error al guardar: " + error.message);
+            }
+        }
+
+        // Guardar configuración de redes
+        window.guardarRedes = async () => {
+            const socialData = {
+                showPhone: document.getElementById('chkPhone').checked,
+                valPhone: document.getElementById('valPhone').value,
+                showWa: document.getElementById('chkWa').checked,
+                valWa: document.getElementById('valWa').value,
+                showIg: document.getElementById('chkIg').checked,
+                valIg: document.getElementById('valIg').value,
+                showFb: document.getElementById('chkFb').checked,
+                valFb: document.getElementById('valFb').value,
+                showYt: document.getElementById('chkYt').checked,
+                valYt: document.getElementById('valYt').value
+            };
+
+            try {
+                await setDoc(doc(db, "settings", "config"), { social: socialData }, { merge: true });
+                alert("¡Redes sociales actualizadas!");
+                renderSocialIcons(socialData); // Actualizar botones arriba en tiempo real
+            } catch (error) {
+                alert("Error al guardar redes: " + error.message);
+            }
+        }
+
+        // Subir Trabajo (Guardando la ruta para poder borrarlo después)
+        window.subirTrabajo = async () => {
+            const fileInput = document.getElementById("workImage");
+            const desc = document.getElementById("workDesc").value;
+            
+            if (!fileInput.files[0] || !desc) {
+                return alert("Por favor, selecciona una foto y escribe una descripción.");
+            }
+
+            document.getElementById("loader").style.display = "block";
+
+            try {
+                const file = fileInput.files[0];
+                const nombreArchivo = Date.now() + "_" + file.name.replace(/[^a-zA-Z0-9.]/g, ''); // Limpiar nombre
+                const rutaStorage = 'trabajos/' + nombreArchivo;
+                const storageRef = ref(storage, rutaStorage);
+                
+                await uploadBytes(storageRef, file);
+                const imageUrl = await getDownloadURL(storageRef);
+
+                await addDoc(collection(db, "works"), {
+                    imageUrl: imageUrl,
+                    storagePath: rutaStorage, // <-- Muy importante para poder borrar la foto luego
+                    description: desc,
+                    timestamp: Date.now()
+                });
+
+                alert("¡Trabajo automotriz subido con éxito!");
+                fileInput.value = "";
+                document.getElementById("workDesc").value = "";
+                cargarTrabajos(); // Recargar tablas
+
+            } catch (error) {
+                alert("Error al subir: \n" + error.message);
+            } finally {
+                document.getElementById("loader").style.display = "none";
+            }
+        }
+
+        // BORRAR TRABAJO (De la Base de datos y del Storage)
+        window.borrarTrabajo = async (docId, storagePath) => {
+            if(!confirm("¿Estás 100% seguro de querer borrar esta imagen y su descripción? Esta acción no se puede deshacer.")) return;
+
+            try {
+                // 1. Borrar documento de texto de Firestore
+                await deleteDoc(doc(db, "works", docId));
+
+                // 2. Intentar borrar la imagen física de Storage
+                if(storagePath) {
+                    const fileRef = ref(storage, storagePath);
+                    await deleteObject(fileRef).catch(e => console.warn("La imagen no existía en Storage o error de ruta."));
+                }
+                
+                alert("Trabajo eliminado correctamente.");
+                cargarTrabajos(); // Recargar visualmente
+
+            } catch (error) {
+                alert("Hubo un problema al borrar: " + error.message);
+            }
+        }
+
+        window.cambiarLogo = async () => {
+            const fileInput = document.getElementById("logoImage");
+            if (!fileInput.files[0]) return alert("Selecciona una imagen para tu logo.");
+
+            try {
+                const file = fileInput.files[0];
+                const storageRef = ref(storage, 'config/logo_oficial.png');
+                
+                await uploadBytes(storageRef, file);
+                const logoUrl = await getDownloadURL(storageRef);
+
+                await setDoc(doc(db, "settings", "config"), { logoUrl: logoUrl }, { merge: true });
+                
+                const imgEl = document.getElementById("siteLogo");
+                imgEl.src = logoUrl;
+                imgEl.style.display = "block";
+                
+                alert("¡Logo actualizado! Ya es visible y redondo en la página principal.");
+            } catch (error) {
+                alert("Error al actualizar: " + error.message);
+            }
+        }
+
+        // Inicializar
+        cargarConfiguracion();
+        cargarTrabajos();
+    </script>
+</body>
+</html>
