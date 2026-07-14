@@ -99,7 +99,7 @@
             cursor: pointer;
             transition: all 0.3s;
             animation: pulse-red 2s infinite;
-            margin-bottom: 2rem;
+            margin-bottom: 0.8rem;
         }
         .btn-gps-emergency:hover { background-color: var(--danger-hover); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(239, 68, 68, 0.7); }
         .btn-gps-emergency:active { transform: translateY(1px); }
@@ -110,16 +110,14 @@
         .hero-desc { font-size: 1.1rem; color: #e5e7eb; margin: 0 auto 1.5rem auto; line-height: 1.6; }
 
         .emergency-disclaimer {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #d1d5db;
-            margin-top: 1rem;
+            margin-bottom: 2rem;
             line-height: 1.4;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 1rem;
         }
         
         /* Botón Flotante WhatsApp */
@@ -189,22 +187,27 @@
             .contact-pill { font-size: 0.9rem; }
         }
     </style>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C5LNBQGS5P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-C5LNBQGS5P');
+    </script>
 </head>
 <body>
 
-    <!-- Header y Hero Integrado -->
     <header class="main-hero-section">
         
-        <!-- BARRA SUPERIOR: Logo y Redes a los laterales -->
         <div class="top-bar">
             <div class="logo-container">
                 <img id="siteLogo" src="" alt="Logo Cerrajería">
             </div>
-            <!-- Botones de Redes inyectados desde JS a los lados (gracias a flex-row) -->
             <div class="contact-info-section" id="publicSocialBar"></div>
         </div>
         
-        <!-- TARJETA DE EMERGENCIA -->
         <div class="emergency-card">
             <h2>¿Problemas con las llaves?</h2>
             
@@ -212,13 +215,12 @@
                 <i class="fas fa-map-marker-alt"></i> ¡Me quedé fuera! Enviar mi ubicación
             </button>
             
-            <!-- TEXTOS PRINCIPALES MOVIDOS ABAJO DEL BOTÓN -->
-            <h1 class="hero-title">Expertos en Apertura de Autos</h1>
-            <p class="hero-desc">Soluciones rápidas, precisas y sin daños para tu vehículo en toda la provincia de Chiriquí. ¡Llegamos donde estés!</p>
-
             <div class="emergency-disclaimer">
                 <i class="fas fa-info-circle"></i> Al tocar el botón superior, se abrirá WhatsApp con tu ubicación GPS exacta para recibir asistencia.
             </div>
+
+            <h1 class="hero-title">Expertos en Apertura de Autos</h1>
+            <p class="hero-desc">Soluciones rápidas, precisas y sin daños para tu vehículo en toda la provincia de Chiriquí. ¡Llegamos donde estés!</p>
         </div>
 
     </header>
@@ -228,7 +230,6 @@
     </a>
 
     <main>
-        <!-- Formulario de Cotización -->
         <div class="contact-form-section" id="seccionCotizacion">
             <h2>¿No es una emergencia? Cotiza tu Apertura</h2>
             <p>Déjanos los datos de tu vehículo y te responderemos de inmediato para programar la asistencia.</p>
@@ -252,12 +253,10 @@
             <div id="galleryGrid" class="grid"></div>
         </div>
 
-        <!-- Panel Admin -->
         <div id="adminPanel" class="admin-panel">
             <h2><i class="fas fa-cogs"></i> Panel de Administración</h2>
             <button onclick="cerrarAdmin()" style="margin-bottom: 2rem; background-color: var(--gray);"><i class="fas fa-times"></i> Cerrar Panel Seguro</button>
             
-            <!-- Configuración de Módulos -->
             <div class="admin-section">
                 <h3><i class="fas fa-eye"></i> 1. Módulos de la Página</h3>
                 <p style="font-size:0.9rem; color:#666; margin-bottom:1rem;">Activa o desactiva secciones visibles para los clientes.</p>
@@ -268,7 +267,6 @@
                 <button onclick="guardarModulos()" style="background-color: #4f46e5; margin-top: 1rem;"><i class="fas fa-save"></i> Guardar Módulos</button>
             </div>
 
-            <!-- Configuración de Redes Sociales -->
             <div class="admin-section">
                 <h3><i class="fas fa-share-alt"></i> 2. Botones de Contacto y WhatsApp</h3>
                 <div class="social-input-group">
@@ -299,7 +297,6 @@
                 <button onclick="guardarRedes()"><i class="fas fa-save"></i> Guardar Redes Sociales</button>
             </div>
 
-            <!-- Generador de Recibos -->
             <div class="admin-section">
                 <h3><i class="fas fa-print"></i> 3. Generador de Recibos Térmicos (RawBT)</h3>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
@@ -318,7 +315,6 @@
                 </div>
             </div>
 
-            <!-- Subir Trabajos -->
             <div class="admin-section">
                 <h3><i class="fas fa-camera"></i> 4. Cargar Nuevo Trabajo</h3>
                 <label>Selecciona la foto del auto abierto:</label>
@@ -329,7 +325,6 @@
                 <div id="loader"><i class="fas fa-spinner fa-spin"></i> Subiendo archivo... no cierres la página.</div>
             </div>
 
-            <!-- Telegram -->
             <div class="admin-section">
                 <h3><i class="fab fa-telegram" style="color:var(--telegram-blue);"></i> 5. Configurar Alertas por Telegram</h3>
                 <label>Token del Bot de Telegram (BotFather):</label>
@@ -339,7 +334,6 @@
                 <button onclick="guardarTelegram()" style="background-color: var(--telegram-blue);"><i class="fas fa-bell"></i> Guardar Configuración</button>
             </div>
 
-            <!-- Gestionar Trabajos -->
             <div class="admin-section">
                 <h3><i class="fas fa-images"></i> 6. Gestionar Trabajos Subidos</h3>
                 <div class="table-responsive">
@@ -350,7 +344,6 @@
                 </div>
             </div>
 
-            <!-- Logo y Seguridad -->
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                 <div class="admin-section" style="margin-bottom:0;">
                     <h3><i class="fas fa-image"></i> 7. Logo Principal</h3>
@@ -371,7 +364,6 @@
         <p id="footerTrigger" class="hidden-trigger">© 2026 Cerrajería Móvil Chiriquí</p>
     </footer>
 
-    <!-- Modal Admin -->
     <div id="loginModal" class="modal">
         <div class="modal-content">
             <h2 style="margin-bottom: 1.2rem; color: var(--dark);">Acceso Restringido</h2>
